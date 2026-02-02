@@ -19,6 +19,7 @@ app.use(`${baseUrl}/user`, indexRouter.userRouter);
 app.use(`${baseUrl}/category`, indexRouter.categoryRouter);
 app.use(`${baseUrl}/brand`, indexRouter.brandRouter);
 app.use(`${baseUrl}/product`, indexRouter.productRouter);
+app.use(`${baseUrl}/order`, indexRouter.orderRouter);
 
 app.use((err, req, res, next) => {
   if (err) {

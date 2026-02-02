@@ -32,7 +32,6 @@ export const addProduct = asyncHandler(async (req, res, next) => {
     const images = [];
     const pubIds = [];
 
-    // Don't upload images if a product with the same name/slug already exists
     const existingProduct = await productModel.findOne({
       $or: [{ name }, { slug: req.body.slug }],
     });

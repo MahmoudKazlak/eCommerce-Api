@@ -18,25 +18,21 @@ export const profilePic = async (req, res) => {
 
     const folderPath = `OnlineUpVote/user/${req.user.id}/profilePic`;
 
-    // 🔹 1. Get all existing images in the user's profilePic folder
     const existingImages = await cloudinary.api.resources({
       type: "upload",
       prefix: folderPath,
       max_results: 100,
     });
 
-    // 🔹 2. Delete them all (if any exist)
     if (existingImages.resources.length > 0) {
       const publicIds = existingImages.resources.map((img) => img.public_id);
       await cloudinary.api.delete_resources(publicIds);
     }
 
-    // 🔹 3. Upload the new file
     const { secure_url } = await cloudinary.uploader.upload(req.file.path, {
       folder: folderPath,
     });
 
-    // 🔹 4. Update user's profilePic field
     await userModel.findByIdAndUpdate(req.user._id, { profilePic: secure_url });
 
     res.status(200).json({ message: "Profile picture updated successfully" });
